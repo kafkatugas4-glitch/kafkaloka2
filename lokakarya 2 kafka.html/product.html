@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike | Detail Produk - Air Max 90</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #1f2937;
+        }
+        .size-button:hover {
+            box-shadow: 0 0 0 2px #000;
+        }
+        .size-button.selected {
+            border-color: #000;
+            background-color: #000;
+            color: #fff;
+        }
+        /* Hidden input for size selection (just for visual effect) */
+        input[type="radio"]:checked + label {
+            box-shadow: 0 0 0 2px #000;
+            background-color: #000;
+            color: #fff;
+            border-color: #000;
+        }
+    </style>
+    <script>
+        // Fungsi untuk menangani pemilihan ukuran
+        function selectSize(element) {
+            document.querySelectorAll('.size-radio').forEach(input => {
+                // Hapus kelas 'selected' dari semua label
+                const label = document.querySelector(`label[for="${input.id}"]`);
+                label.classList.remove('selected');
+            });
+            
+            // Tambahkan kelas 'selected' ke label yang diklik
+            const selectedLabel = document.querySelector(`label[for="${element.id}"]`);
+            selectedLabel.classList.add('selected');
+
+            // Log pesan bahwa produk ditambahkan (tanpa menggunakan alert)
+            const messageBox = document.getElementById('message-box');
+            messageBox.textContent = `Ukuran ${selectedLabel.textContent.trim()} terpilih.`;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 3000);
+        }
+
+        function addToCart() {
+            const selectedSize = document.querySelector('input[name="size"]:checked');
+            const messageBox = document.getElementById('message-box');
+
+            if (!selectedSize) {
+                messageBox.textContent = "Pilih ukuran Anda terlebih dahulu!";
+                messageBox.classList.remove('hidden', 'bg-green-500');
+                messageBox.classList.add('bg-red-500');
+            } else {
+                messageBox.textContent = `NIKE AIR MAX 90 ukuran ${selectedSize.nextElementSibling.textContent.trim()} berhasil ditambahkan ke keranjang!`;
+                messageBox.classList.remove('hidden', 'bg-red-500');
+                messageBox.classList.add('bg-green-500');
+            }
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Message Box (Pengganti Alert) -->
+    <div id="message-box" class="hidden fixed top-20 right-5 p-4 rounded-lg text-white shadow-xl transition duration-300 z-50">
+        <!-- Pesan akan muncul di sini -->
+    </div>
+
+    <!-- Navbar/Header - Shared component (Seragam) --><header class="bg-white shadow-md p-4 sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo di header diganti dengan SVG Nike --><a href="nike.html" class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-8 w-8 text-black">
+                    <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.443-1.242 2.733-2.73 3.77-4.344A17.495 17.495 0 0021.6 10.5c0-1.487-.722-2.783-1.802-3.687a4.95 4.95 0 00-7.408 2.502 4.95 4.95 0 01-1.916 1.77 4.95 4.95 0 01-1.917-1.77 4.95 4.95 0 00-7.408-2.502C2.121 7.717 1.4 9.013 1.4 10.5c0 1.154.29 2.24.832 3.234.794 1.482 1.879 2.87 3.162 4.131.145.147.292.293.44.438a2.353 2.353 0 001.61.657c.715 0 1.42-.324 1.952-.907l.003-.001.006-.003.004-.002a6.34 6.34 0 011.366-1.571v-.001z" />
+                </svg>
+            </a>
+            <nav class="flex space-x-6 text-sm font-medium uppercase">
+                <a href="nike.html" class="text-gray-600 hover:text-black transition duration-150">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-black transition duration-150">About</a>
+                <a href="product.html" class="text-black hover:text-gray-500 transition duration-150">Product</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content for Single Product --><main class="flex-grow p-8 md:p-12">
+        <div class="max-w-6xl mx-auto bg-white p-6 md:p-10 rounded-xl shadow-2xl flex flex-col lg:flex-row gap-8">
+            
+            <!-- Kolom Kiri: Gambar Produk --><div class="lg:w-1/2">
+                <img 
+                    src="https://placehold.co/800x800/B91C1C/fff?text=NIKE+AIR+MAX+90+DETAIL" 
+                    alt="Nike Air Max 90" 
+                    class="w-full h-auto object-cover rounded-xl shadow-lg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/B91C1C/fff?text=NIKE+AIR+MAX+90+DETAIL';"
+                />
+            </div>
+
+            <!-- Kolom Kanan: Detail & Opsi --><div class="lg:w-1/2">
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-widest mb-2"> Sepatu Gaya Style</p>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-black mb-4">NIKE AIR MAX 90</h1>
+                
+                <p class="text-3xl font-extrabold text-red-600 mb-6 border-b pb-4">
+                    Rp 5.500.000
+                </p>
+
+                <!-- Deskripsi Produk --><div class="mb-8">
+                    <h2 class="text-xl font-bold mb-2 text-black">Deskripsi Produk</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                         Nike Air Max 90 memberikan kenyamanan legendaris, tahan lama, dan tampilan klasik yang tak hilang oleh waktu. Dengan desain yang ramping dan unit Max Air di bagian tumit, sepatu ini sempurna untuk penampilan harian Anda, menawarkan perpaduan sempurna antara warisan olahraga dan streat wear.
+                    </p>
+                </div>
+
+                <!-- Pemilihan Ukuran --><div class="mb-8">
+                    <h2 class="text-xl font-bold mb-3 text-black">Pilih Ukuran </h2>
+                    <div class="flex flex-wrap gap-3">
+                        <!-- Ukuran 7 -->
+                        <input type="radio" id="size-7" name="size" class="hidden size-radio" onclick="selectSize(this)">
+                        <label for="size-7" class="size-button border-2 border-gray-300 text-black px-4 py-2 rounded-lg font-medium cursor-pointer transition duration-150">39</label>
+
+                        <!-- Ukuran 8 -->
+                        <input type="radio" id="size-8" name="size" class="hidden size-radio" onclick="selectSize(this)">
+                        <label for="size-8" class="size-button border-2 border-gray-300 text-black px-4 py-2 rounded-lg font-medium cursor-pointer transition duration-150">40</label>
+
+                        <!-- Ukuran 9 (Tersedia) -->
+                        <input type="radio" id="size-9" name="size" class="hidden size-radio" onclick="selectSize(this)">
+                        <label for="size-9" class="size-button border-2 border-gray-300 text-black px-4 py-2 rounded-lg font-medium cursor-pointer transition duration-150">41</label>
+
+                        <!-- Ukuran 10 -->
+                        <input type="radio" id="size-10" name="size" class="hidden size-radio" onclick="selectSize(this)">
+                        <label for="size-10" class="size-button border-2 border-gray-300 text-black px-4 py-2 rounded-lg font-medium cursor-pointer transition duration-150">42</label>
+
+                        <!-- Ukuran 11 (Habis) -->
+                        <input type="radio" id="size-11" name="size" class="hidden size-radio" disabled>
+                        <label for="size-11" class="size-button border-2 border-gray-100 text-gray-400 bg-gray-100 px-4 py-2 rounded-lg font-medium cursor-not-allowed line-through">43</label>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi --><div class="space-y-4">
+                    <button onclick="addToCart()" class="w-full bg-black text-white px-6 py-3 rounded-full font-bold text-lg uppercase tracking-wide hover:bg-gray-800 transition duration-300 shadow-xl">
+                        Tambah ke Keranjang
+                    </button>
+                
+                    
+                </div>
+
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer (Seragam, Profesional) --><footer class="bg-gray-900 text-white p-8 md:p-12 mt-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8 mb-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">K (Nike)</h3>
+                <p class="text-sm text-gray-400">
+                    Menggali potensi, merevolusi gaya. Just Do It.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-semibold mb-4 text-gray-300">Hubungi Kami</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li>Alamat: MAN 2 KOTA KEDIRI</li>
+                    <li>Email: infnikebrand.id</li>
+                    <li>Telepon: 012345678</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold mb-4 text-gray-300">Tautan Cepat</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="nike.html" class="hover:text-white transition duration-200">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition duration-200">About</a></li>
+                    <li><a href="product.html" class="hover:text-white transition duration-200">Product</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition duration-200">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold mb-4 text-gray-300">Media Sosial</h3>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-white transition duration-200" title="Instagram">I</a>
+                    <a href="#" class="hover:text-white transition duration-200" title="Facebook">F</a>
+                    <a href="#" class="hover:text-white transition duration-200" title="Twitter">X</a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm text-gray-500">
+            &copy; 2025 K. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+</body>
+</html>
